@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /desk.html
+
+Sitemap: https://enround.github.io/sitemap.xml

@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENROUND｜MEO対策・業務アプリとAIの仕組みづくり</title>
+<link rel="canonical" href="https://enround.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ENROUND">
+<meta property="og:title" content="ENROUND｜MEO対策・業務アプリとAIの仕組みづくり">
+<meta property="og:description" content="ENROUND（川崎市宮前区）は、Googleマップで選ばれるお店づくり（MEO対策）、業務アプリとAIによる仕事の仕組みづくり、ゴルフコンペの運営をお手伝いします。">
+<meta property="og:url" content="https://enround.github.io/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"ENROUND","url":"https://enround.github.io/","description":"ENROUND（川崎市宮前区）は、Googleマップで選ばれるお店づくり（MEO対策）、業務アプリとAIによる仕事の仕組みづくり、ゴルフコンペの運営をお手伝いします。","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"神奈川県","addressLocality":"川崎市宮前区"},"areaServed":"JP","knowsAbout":["MEO対策","Googleビジネスプロフィール","業務アプリ開発","Google Apps Script","AI活用","ゴルフコンペ運営"]}</script>
+<meta name="claude:search" content="ENROUND（個人事業・2027年に法人化予定）のホームページ。自社の業務アプリの画面を見せながら、システム構築・AI活用、MEO対策、ゴルフコンペ運営をタブで紹介し、会社概要、お知らせ・ブログ、採用ページ、問い合わせフォームがある。事業ごとに背景のアニメーションが変わる。白地に黒い文字と黄色の差し色の、製品画面が主役のコーポレートサイト。">
+<meta name="description" content="ENROUND（川崎市宮前区）は、Googleマップで選ばれるお店づくり（MEO対策）、業務アプリとAIによる仕事の仕組みづくり、ゴルフコンペの運営をお手伝いします。">
+<!-- 公開前の確認が終わるまで検索に載せない。載せるときはこの行を消す -->
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1513);--ink:light-dark(#0f2420,#e8f2ee);--sub:light-dark(#4e625d,#9fb5ae);--line:light-dark(#dce8e3,#1f2f2a);--soft:light-dark(#f0f7f4,#101c19);--card:light-dark(#ffffff,#111b18);--y:light-dark(#0e9369,#2fc48f);--yk:light-dark(#ffffff,#06201a);--em:#41b083;--teal:#2c6e91;--star:#ffcc4d;--g:#1a9b5c;--b:#2a5bd7;--r:#d93a3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:.02em}
+body.lock{overflow:hidden}
+h1,h2,h3{line-height:1.25;margin:0 0 .5em;font-weight:900;letter-spacing:.02em}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em}a{color:inherit}.en{font-family:Manrope,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:6px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:700 16px "Zen Kaku Gothic New",sans-serif;text-decoration:none;cursor:pointer}
+.btn.y{background:var(--y);color:var(--yk);border-color:var(--y)}.btn.o{background:transparent;color:var(--ink)}
+.btn::after{content:"→";font-family:Manrope}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+.note{font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#banner{background:var(--ink);color:var(--bg);text-align:center;font-size:14px;font-weight:700;padding:8px 16px}#banner a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px Manrope,sans-serif;text-decoration:none;letter-spacing:.08em;flex:none;margin-right:auto}
+.logo i{width:22px;height:22px;border-radius:50%;border:4.5px solid var(--y);position:relative;flex:none}
+.logo i::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--star);top:-6px;right:-5px;animation:orb 5s linear infinite;transform-origin:-3px 11px}
+@keyframes orb{to{transform:rotate(360deg)}}
+nav.tabs{display:flex;gap:4px}
+nav.tabs a{padding:8px 12px;text-decoration:none;font-weight:700;font-size:14px;color:var(--sub);white-space:nowrap;border-bottom:2px solid transparent}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--y)}
+header .btn{min-height:42px;padding:0 18px;font-size:14px;flex:none}header .btn::after{content:none}
+.mbtn{display:grid;justify-items:center;gap:5px;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px 2px;min-width:52px;min-height:48px;font:700 10px Manrope,sans-serif;letter-spacing:.16em}
+.mbtn i{display:block;width:30px;height:2px;background:currentColor;box-shadow:0 -8px 0 currentColor,0 8px 0 currentColor;margin:9px 0 6px}
+@media(max-width:1023px){nav.tabs,header .btn{display:none}header .wrap{height:64px}}
+/* 全画面メニュー（アイコンのエメラルド→ティール） */
+#menu{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#41b083 0%,#2f8f86 55%,#2c6e91 100%);color:#fff;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#menu.open{opacity:1;visibility:visible}
+#menu .top{display:flex;align-items:center;justify-content:space-between;height:72px}
+#menu .logo i{border-color:#fff}
+#menu .mbtn{color:#fff}
+#menu .x{position:relative;width:30px;height:30px;margin:2px 0 2px}#menu .x::before,#menu .x::after{content:"";position:absolute;left:-2px;top:14px;width:34px;height:2px;background:#fff;transform:rotate(45deg)}#menu .x::after{transform:rotate(-45deg)}
+#menu .list{max-width:640px;margin:8px auto 0;border-top:1px solid rgba(255,255,255,.45)}
+#menu .list>a,#menu details>summary{display:block;text-align:center;padding:20px 8px;font-size:18px;font-weight:700;letter-spacing:.14em;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);cursor:pointer;list-style:none}
+#menu details>summary::-webkit-details-marker{display:none}
+#menu details>summary::after{content:"＋";margin-left:10px;font-weight:400}#menu details[open]>summary::after{content:"－"}
+#menu details .sub{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:10px 0 14px;border-bottom:1px solid rgba(255,255,255,.45)}
+#menu details .sub a{padding:12px 10px;text-align:center;font-size:15px;text-decoration:none;border-radius:8px}
+#menu details .sub a:hover,#menu .list>a:hover{background:rgba(255,255,255,.1)}
+#menu .cta{display:flex;justify-content:center;margin:28px 0 8px}
+#menu .cta a{background:#fff;color:#0f5b49;border-color:#fff}
+#menu .ext{max-width:640px;margin:24px auto 48px;text-align:center}
+#menu .ext h3{font:700 12px Manrope,sans-serif;letter-spacing:.2em;opacity:.8;margin:18px 0 10px}
+.snsrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.snsrow a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid currentColor;text-decoration:none;font:700 13px Manrope,"Zen Kaku Gothic New",sans-serif}
+.snsrow a::after{content:"↗";font-family:Manrope}
+</style>
+<div id="banner" hidden></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="ENROUND トップ"><i></i>ENROUND</a>
+    <nav class="tabs" id="tabs" aria-label="主なページ"></nav>
+    <a class="btn y" href="#contact">お問い合わせ</a>
+    <button class="mbtn" id="mopen" aria-controls="menu" aria-expanded="false"><i></i>MENU</button>
+  </div>
+</header>
+<div id="menu" role="dialog" aria-modal="true" aria-label="メニュー" aria-hidden="true">
+  <div class="wrap">
+    <div class="top"><a class="logo" href="#top"><i></i>ENROUND</a><button class="mbtn" id="mclose"><span class="x"></span>CLOSE</button></div>
+    <nav class="list" id="mlist" aria-label="メニュー"></nav>
+    <div class="cta"><a class="btn y" href="#contact">お問い合わせ</a></div>
+    <div class="ext" id="mext"></div>
+  </div>
+</div>
+
+<main id="main"></main>
+
+<style>
+/* ===== ページの骨組み ===== */
+.hero{padding:44px 0 0}
+.hero .lead{font-size:18px;color:var(--sub);max-width:36em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 36px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-bottom:18px}
+.eyebrow i{width:10px;height:10px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px color-mix(in srgb,var(--y) 35%,transparent)}
+.split h1{font-size:clamp(30px,3.9vw,46px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.band{padding:88px 0}.band.soft{background:var(--soft)}.band.yl{background:var(--y);color:var(--yk)}
+.sub{color:var(--sub)}
+.rows{border-top:1.5px solid var(--ink)}
+.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.rows h3{margin:0}.rows p{margin:0;color:var(--sub)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.flow div{padding:20px 18px 0 0}.flow b{display:block;font-size:17px;margin-bottom:4px}.flow span{color:var(--sub);font-size:15px}
+.flow small{display:block;font:800 13px Manrope;color:var(--sub);margin-bottom:6px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font:800 22px Manrope;line-height:1}.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--sub);margin:10px 0 0}
+.letter p{font-size:17px;line-height:2;color:var(--ink)}
+dl.co{margin:0;border-top:1.5px solid var(--ink)}
+dl.co div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+dl.co dt{font-weight:700}dl.co dd{margin:0}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:28px}.band{padding:60px 0}.hero{padding-top:40px}.rows>div{grid-template-columns:minmax(0,1fr);gap:6px}.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}.flow div{padding-bottom:18px}dl.co div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+
+<style>
+/* ===== アプリの画面（ENROUND Desk の見た目に合わせた見本） ===== */
+.win{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 80px -40px rgba(17,20,23,.55),0 2px 6px rgba(17,20,23,.06);overflow:hidden;font-size:13px;line-height:1.55;color:var(--ink);position:relative;text-align:left}
+.win .tb{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--soft)}
+.win .tb i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.win .tb span{margin-left:10px;font-size:11px;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 10px;flex:1;max-width:340px;overflow:hidden;white-space:nowrap}
+.dk{display:grid;grid-template-columns:178px minmax(0,1fr);min-height:420px}
+.dk .nv{border-right:1px solid var(--line);padding:10px 8px;background:var(--card)}
+.dk .nv .brand{font:800 12px Manrope;letter-spacing:.05em;padding:4px 8px 10px;display:flex;align-items:center;gap:6px}
+.dk .nv .brand i{width:11px;height:11px;border-radius:50%;border:2.5px solid var(--ink)}
+.dk .nv .g{font-size:11px;color:var(--sub);padding:9px 8px 3px;display:flex;justify-content:space-between}
+.dk .nv .it{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:6px;font-size:12px}
+.dk .nv .it.on{background:var(--ink);color:var(--bg)}
+.bdg{background:var(--r);color:#fff;font:700 10px Manrope;border-radius:9px;padding:0 6px;line-height:16px}
+.dk .bd{padding:14px 16px;background:var(--soft);display:grid;gap:12px;align-content:start}
+.dk .hd{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.dk .hd b{font-size:15px}
+.sel{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--card);font-size:12px}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pn h4{margin:0 0 8px;font-size:13px;display:flex;justify-content:space-between}
+.pn h4 small{font-weight:400;color:var(--sub)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ck{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px dashed var(--line)}.ck:last-child{border:0}
+.ck u{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--sub);flex:none;margin-top:2px;position:relative;transition:.3s}
+.ck.done u{background:var(--ink);border-color:var(--ink)}.ck.done u::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ck.done span{text-decoration:line-through;color:var(--sub)}
+.ck em{margin-left:auto;font-style:normal;font-size:11px;border:1px solid var(--line);border-radius:5px;padding:0 6px;white-space:nowrap}
+.bar{height:7px;border-radius:4px;background:var(--soft);overflow:hidden;margin:3px 0 2px}.bar i{display:block;height:100%;width:0;background:var(--y);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.mt{display:flex;justify-content:space-between;font-size:12px}.mt b{font:800 13px Manrope}
+.li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}
+.li time{font-size:11px;font-weight:700;color:var(--sub);width:58px;flex:none}
+.tag{font-size:11px;border-radius:5px;padding:1px 7px;white-space:nowrap;background:var(--soft);border:1px solid var(--line);transition:.4s}
+.tag.y{background:var(--y);border-color:var(--y);color:var(--yk)}.tag.g{background:color-mix(in srgb,var(--g) 15%,var(--card));border-color:transparent;color:var(--g)}.tag.r{background:color-mix(in srgb,var(--r) 12%,var(--card));border-color:transparent;color:var(--r)}
+table.t{width:100%;border-collapse:collapse;font-size:12px}table.t th{font-weight:500;color:var(--sub);text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}table.t td{padding:7px 6px;border-bottom:1px solid var(--line)}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kb>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:180px}
+.kb h5{margin:0 0 6px;font-size:11px;color:var(--sub);font-weight:500}
+.kb .c{border:1px solid var(--line);border-radius:6px;padding:6px;margin-bottom:6px;font-size:11px;background:var(--card);transition:opacity .5s}
+.chat .m{display:flex;gap:9px;padding:8px 0;opacity:0;transform:translateY(8px);transition:.5s}.chat .m.on{opacity:1;transform:none}
+.chat .av{width:28px;height:28px;border-radius:6px;background:var(--ink);flex:none;display:grid;place-items:center}.chat .av i{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--y)}
+.chat .m b{font-size:12px}.chat .m small{color:var(--sub);font:500 10px Manrope;margin-left:6px}
+.cols{display:flex;align-items:flex-end;gap:10px;height:120px;padding-top:8px}.cols div{flex:1;background:var(--ink);border-radius:3px 3px 0 0;height:0;transition:height 1s cubic-bezier(.2,.7,.2,1)}.cols div.y{background:var(--y)}
+.toast{position:absolute;right:14px;bottom:14px;background:#111417;color:#fff;border-radius:8px;padding:10px 12px;font-size:12px;max-width:270px;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;transform:translateY(8px);transition:.4s;display:flex;gap:8px}
+.toast.on{opacity:1;transform:none}.toast i{width:8px;height:8px;border-radius:50%;background:var(--y);flex:none;margin-top:5px}
+.sample{font-size:12px;color:var(--sub);margin-top:10px}
+@media(max-width:700px){.dk{grid-template-columns:minmax(0,1fr)}.dk .nv{display:none}.kb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dk{min-height:0}}
+@media(max-width:460px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+/* ===== 画面ツアー ===== */
+.tour{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;align-items:start}
+.tour ul{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.tour button{all:unset;box-sizing:border-box;display:block;width:100%;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.tour button b{display:block;font-size:16px}.tour button span{display:block;font-size:13px;color:var(--sub);max-height:0;overflow:hidden;transition:max-height .4s}
+.tour button[aria-selected=true] b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--y);margin-right:8px;vertical-align:middle}
+.tour button[aria-selected=true] span{max-height:80px;margin-top:4px}
+.tour button:focus-visible{outline:3px solid var(--b)}
+@media(max-width:860px){.tour{grid-template-columns:minmax(0,1fr);gap:16px}.tour ul{display:flex;overflow-x:auto;gap:16px;border-top:0;border-bottom:1px solid var(--line)}.tour li{flex:none}.tour button{border:0;padding:10px 0}.tour button span{display:none}}
+</style>
+
+<style>
+/* ===== 地図の検索画面（MEO・イメージ） ===== */
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:400px}
+.map .ls{border-right:1px solid var(--line);padding:10px;display:grid;gap:8px;align-content:start}
+.map .q{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:22px;padding:7px 12px;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:13px;background:var(--card)}
+.map .q::before{content:"";width:12px;height:12px;border:2px solid var(--sub);border-radius:50%;flex:none}
+.shop{border-bottom:1px solid var(--line);padding:8px 6px;display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:8px;background:var(--card);animation:shin .6s both}
+@keyframes shin{from{opacity:0;transform:translateY(10px)}}
+.shop b{font-size:13px}.shop .st{color:#e7a100;font-size:12px;letter-spacing:1px}.shop .st span{color:var(--sub);letter-spacing:0;margin-left:4px}
+.shop small{display:block;color:var(--sub);font-size:11px}
+.shop .ph{border-radius:6px;background:linear-gradient(135deg,#d9dde2,#b8bfc7);height:54px}
+.shop.me{background:color-mix(in srgb,var(--y) 24%,var(--card));border-radius:8px}
+.shop.me .ph{background:linear-gradient(135deg,#ffe58a,#f1b500)}
+.map .mp{position:relative;background:light-dark(#eef1ea,#1b211c);overflow:hidden}
+.map .mp svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;width:22px;height:22px;margin:-22px 0 0 -11px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--r);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.pin::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.pin.me{background:#f1b500;transform:rotate(-45deg) scale(1.35);z-index:2}
+.pin.me.bump{animation:bump .7s 2}
+@keyframes bump{50%{transform:rotate(-45deg) scale(1.65)}}
+.bf{display:flex;gap:6px}
+.bf button{font:700 12px "Zen Kaku Gothic New";padding:4px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:32px}
+.bf button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:700px){.map{grid-template-columns:minmax(0,1fr)}.map .mp{min-height:190px;order:-1}.map .ls{border:0}}
+</style>
+
+<style>
+/* ===== 背景のアニメーション（事業ごと） ===== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(170deg,color-mix(in srgb,var(--em) 13%,var(--bg)) 0%,var(--bg) 62%)}.hero>.wrap{position:relative;z-index:1}
+.fx{position:absolute;inset:0;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%);opacity:.9}
+.fx svg{position:absolute;inset:0;width:100%;height:100%}
+.fx .ln{stroke:var(--line);stroke-width:1;fill:none}
+.fx .fl{stroke:var(--y);stroke-width:2;fill:none;stroke-dasharray:6 18;animation:dash 6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-240}}
+.fx .nd{fill:var(--ink);opacity:.12;animation:blink 3s ease-in-out infinite}
+@keyframes blink{50%{opacity:.5}}
+.fx .ring{fill:none;stroke:var(--y);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ripple 3.6s ease-out infinite}
+@keyframes ripple{from{transform:scale(.2);opacity:.9}to{transform:scale(3);opacity:0}}
+.fx .drop{transform-box:fill-box;animation:drop 4.8s cubic-bezier(.3,1.4,.5,1) infinite}
+@keyframes drop{0%,8%{transform:translateY(-40px);opacity:0}18%,85%{transform:none;opacity:1}100%{opacity:0}}
+.fx .wd{fill:var(--y);opacity:.08;animation:light 5s steps(1) infinite}
+@keyframes light{0%,40%{opacity:.08}41%,100%{opacity:.85}}
+.fx .bld{fill:var(--soft);stroke:var(--line)}
+.fx .dot{fill:var(--ink);opacity:.18;transform-box:fill-box;animation:float 7s ease-in-out infinite}
+.fx .dot.y{fill:var(--y);opacity:1}
+@keyframes float{50%{transform:translate(2px,-3px) scale(1.15)}}
+.fx .link{stroke:var(--y);stroke-width:1.5;fill:none;stroke-dasharray:200;stroke-dashoffset:200;animation:link 6s ease-in-out infinite}
+@keyframes link{30%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-200}}
+.fx .wave{fill:color-mix(in srgb,var(--g) 12%,transparent);animation:wave 9s linear infinite}
+@keyframes wave{to{transform:translateX(-50%)}}
+.fx .orb2{fill:none;stroke:var(--line);stroke-dasharray:4 10;transform-box:fill-box;transform-origin:center;animation:orb 80s linear infinite}
+.fx .orb2.r{animation-direction:reverse;stroke:color-mix(in srgb,var(--y) 60%,transparent)}
+/* 追加の背景：めぐる曲線・重なる円・つながる点・星 */
+.fx.full{-webkit-mask-image:none;mask-image:none}
+.band.hx{position:relative;overflow:hidden}.band.hx>.wrap{position:relative;z-index:1}
+.fx .fl2{fill:none;stroke:var(--y);stroke-width:1.5;opacity:.35;stroke-dasharray:2 14;animation:dash 9s linear infinite}
+.fx .fl2.t{stroke:var(--teal);opacity:.3;animation-duration:13s;animation-direction:reverse}
+.fx .cc{fill:none;stroke:var(--y);stroke-width:1.5;opacity:.45;transform-box:fill-box;transform-origin:center;animation:near 12s ease-in-out infinite}
+.fx .cc.b{stroke:var(--teal);animation-name:near2}
+@keyframes near{50%{transform:translateX(60px) scale(1.06)}}@keyframes near2{50%{transform:translateX(-60px) scale(.95)}}
+.fx .st{fill:var(--star);transform-box:fill-box;transform-origin:center;animation:twk 4s ease-in-out infinite}
+@keyframes twk{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.fx .ed{stroke:var(--y);stroke-width:1;opacity:0;animation:edge 8s ease-in-out infinite}
+@keyframes edge{20%,60%{opacity:.45}80%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.fx *{animation:none!important}}
+
+/* ===== お知らせ・採用・会社概要 ===== */
+.pghead{padding:56px 0 40px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.pghead>.wrap{position:relative;z-index:1}
+.news{border-top:1.5px solid var(--ink)}
+.news a{display:grid;grid-template-columns:7em 6em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.news a::after{content:"→";font:800 16px Manrope;transition:transform .3s}.news a:hover::after{transform:translateX(5px)}
+.news time{font:700 14px Manrope;color:var(--sub)}.news b{font-size:17px}
+.cat{font-size:12px;font-weight:700;border:1px solid var(--ink);border-radius:4px;padding:1px 8px;justify-self:start}
+.cat.blog{background:var(--y);border-color:var(--y);color:var(--yk)}
+.filt{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.filt button{min-height:40px;padding:0 16px;border-radius:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px "Zen Kaku Gothic New";cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+article.post{max-width:720px;margin:0 auto;padding:56px 20px 88px}
+article.post h1{font-size:clamp(28px,4vw,40px)}article.post h2{font-size:22px;margin-top:1.8em}article.post p{font-size:17px}
+article.post .meta{display:flex;gap:12px;align-items:center;margin-bottom:18px;color:var(--sub)}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.job{border:1.5px solid var(--ink);border-radius:10px;padding:24px;background:var(--card);display:grid;gap:10px;align-content:start}
+.job h3{margin:0}.job p{margin:0;color:var(--sub)}
+.job ul{margin:0;padding-left:1.2em;color:var(--sub)}
+@media(max-width:860px){.jobs{grid-template-columns:minmax(0,1fr)}.news a{grid-template-columns:auto auto minmax(0,1fr);gap:6px 12px}.news a b{grid-column:1/-1}.news a::after{display:none}}
+
+/* ===== 5つの事業 ===== */
+.orbitwrap{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto}
+.orbitwrap .o{position:absolute;inset:9%;border:1.5px dashed var(--line);border-radius:50%}
+.orbitwrap .rot{position:absolute;inset:0;animation:orb 70s linear infinite}
+.orbitwrap .n{position:absolute;margin:-30px 0 0 -62px;width:124px;min-height:60px;display:grid;place-items:center;text-align:center;font:700 13px/1.3 "Zen Kaku Gothic New";background:var(--card);border:1.5px solid var(--ink);border-radius:30px;text-decoration:none;padding:6px 10px;animation:orb 70s linear infinite reverse;transition:background .3s}
+.orbitwrap .n:hover{background:var(--y);color:var(--yk)}
+.orbitwrap .core{position:absolute;inset:30%;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;text-align:center;font:800 clamp(15px,2.4vw,21px)/1.2 Manrope;box-shadow:0 0 0 12px var(--y)}
+.orbitwrap .core small{display:block;font:500 12px "Zen Kaku Gothic New";opacity:.7;margin-top:6px}
+.orbitwrap .pl{position:absolute;inset:30%;border-radius:50%;border:2px solid var(--y);animation:pl 3.2s ease-out infinite}
+@keyframes pl{to{transform:scale(1.9);opacity:0}}
+@media(max-width:460px){.orbitwrap .n{width:96px;margin:-26px 0 0 -48px;font-size:11px;min-height:52px}}
+.svcl{border-top:1.5px solid var(--ink)}
+.svcl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.svcl a b{font-size:18px;display:block}.svcl a span{color:var(--sub);font-size:14px}
+.svcl a::after{content:"→";font:800 18px Manrope;transition:transform .3s}.svcl a:hover::after{transform:translateX(6px)}
+</style>
+
+<style>
+/* ===== お問い合わせ ===== */
+.form{display:grid;gap:16px}
+.form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.form label small{font-weight:400;color:var(--sub);font-size:13px}
+.form .req::after{content:"必須";font-size:11px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+.form input,.form select,.form textarea{font:16px "Zen Kaku Gothic New",sans-serif;padding:12px 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%;min-height:50px}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--ink);outline:none}
+.form textarea{min-height:120px;resize:vertical}
+.form .two{gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px "Zen Kaku Gothic New";cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg:empty{display:none}.msg{border-radius:6px;padding:14px 16px;font-weight:700}.msg.ok{background:var(--y);color:var(--yk)}.msg.ng{background:#ffe3e3;color:#8a1010}
+footer{padding:56px 0 32px;background:var(--soft);border-top:1px solid var(--line);font-size:15px}
+footer a{text-decoration:none}footer a:hover{color:var(--y)}
+footer .sitemap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin:32px 0 36px}
+footer .sitemap h3{font-size:15px;font-weight:900;margin:0 0 10px;letter-spacing:.08em}
+footer .sitemap ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--sub)}
+footer .snsrow{justify-content:flex-start;color:var(--ink)}
+footer .bottom{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;font-size:13px;color:var(--sub);text-align:center}
+@media(max-width:860px){footer .sitemap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+
+<section class="band hx" id="contact" aria-labelledby="ctt">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2 id="ctt" data-en="CONTACT">お問い合わせ</h2>
+      <p class="sub">どのサービスについても、まずはお気軽にご相談ください。2〜3営業日以内に担当からご連絡します。</p>
+      <p class="note">いただいた情報は、お問い合わせへの回答のためだけに使います。</p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div>
+        <div style="font-weight:700;font-size:15px;margin-bottom:8px" class="req">ご相談のサービス</div>
+        <div class="chips" id="chips" role="group" aria-label="ご相談のサービス"></div>
+      </div>
+      <div id="extra" style="display:grid;gap:16px"></div>
+      <div class="two">
+        <label><span class="req">お名前</span><input id="f-person" autocomplete="name" required></label>
+        <label><span class="req">会社名・店舗名</span><input id="f-company" autocomplete="organization" required placeholder="個人の方は「個人」とご記入ください"></label>
+      </div>
+      <div class="two">
+        <label><span class="req">電話番号</span><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label><span class="req">メールアドレス</span><input id="f-email" type="email" autocomplete="email" required></label>
+      </div>
+      <label>ご相談内容 <small>任意</small><textarea id="f-note" placeholder="今お困りのこと、やりたいことなど"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>website<input id="f-website" tabindex="-1" autocomplete="off"></label></div>
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
+      <button class="btn y" type="submit" id="send" style="justify-self:start">送信する</button>
+    </form>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" style="font-size:18px"><i style="width:18px;height:18px;border-width:4px"></i>ENROUND</a>
+    <nav id="fnav" aria-label="サイトマップ"></nav>
+    <div id="fsns"></div>
+    <div class="bottom"><a href="#contact">お問い合わせ</a><span id="fco">© ENROUND</span></div>
+  </div>
+</footer>
+
+<script>
+{
+// ===== 設定 =====
+// 問い合わせの送り先（ENROUND Desk のウェブアプリ）。公開したサイト（github.io か独自ドメイン）で開いたときだけ送る。プレビューでは送らない
+const APP = 'https:\/\/script.google.com/macros/s/AKfycby6toM3kTiApuz5Tu_WuWwLlSa7ELeWpOnSyHaXj_9mOs8T-9Mk3t68zw9T287ZJjPGMw/exec';
+const ENDPOINT = /github\.io$|enround/.test(location.hostname) ? APP : '';
+// まだ公開しないタブ（例：['system']）
+const HIDE = [];
+
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const $ = id => document.getElementById(id);
+
+// ===== アプリの画面（見本のデータ） =====
+const NAV = [['', [['ホーム', 0]]], ['SFA・営業管理', [['架電リスト', 12], ['商談', 0], ['架電の割り当て', 0]]], ['CRM・顧客管理', [['顧客・案件', 3], ['お役立ち記事', 0]]],
+  ['レポート・KPI', [['収支・KPI', 0], ['業務報告', 1]]], ['ナレッジ', [['気づき・学び', 0], ['使い方', 0]]], ['イベント', [['コンペ', 0], ['MTG調整', 0]]]];
+function nav(on) {
+  return `<div class="nv"><div class="brand"><i></i>ENROUND Desk</div>${NAV.map(([g, it]) => (g ? `<div class="g">${g}<span>⌄</span></div>` : '') +
+    it.map(([n, c]) => `<div class="it${n === on ? ' on' : ''}"><span>${n}</span>${c ? `<span class="bdg">${c}</span>` : ''}</div>`).join('')).join('')}</div>`;
+}
+function win(url, on, body, toast) {
+  return `<div class="win" data-anim><div class="tb"><i></i><i></i><i></i><span>${url}</span></div><div class="dk">${nav(on)}<div class="bd">${body}</div></div>${toast ? `<div class="toast" data-toast><i></i><div>${toast}</div></div>` : ''}</div>`;
+}
+const SCREENS = {
+  home: { t: 'ホーム', d: '今日やること、目標の進み具合、これからの商談、事業に関係するニュースが、開いた瞬間にわかる。',
+    h: () => win('ENROUND Desk ／ ホーム', 'ホーム', `<div class="hd"><b>おはようございます、佐藤さん</b><span class="sel">MEO ⌄</span></div>
+      <div class="two"><div class="pn"><h4>今日のやること <small data-done>1/5 完了</small></h4>
+        ${[['14:00 さくら整骨院との商談（準備を見ておく）', '準備'], ['診断ページを見てくれたお店に連絡する', '2件'], ['今日かけ直すお店に電話する', '5件'], ['今日の電話の目安 20件（今日 12件）', ''], ['業務報告を書く', '']].map((x, i) => `<div class="ck${i === 3 ? ' done' : ''}" data-ck="${i}"><u></u><span>${x[0]}</span>${x[1] ? `<em>${x[1]}</em>` : ''}</div>`).join('')}</div>
+      <div style="display:grid;gap:12px;align-content:start"><div class="pn"><h4>今月の目標 <small>チーム</small></h4>
+        ${[['受注', 6, 8], ['アポ', 18, 25], ['架電', 412, 600]].map(x => `<div class="mt"><span>${x[0]}</span><b>${x[1]} / ${x[2]}</b></div><div class="bar"><i data-w="${Math.round(x[1] / x[2] * 100)}"></i></div>`).join('')}</div>
+        <div class="pn"><h4>これからの商談 <small>1週間</small></h4>${[['今日 14:00', 'さくら整骨院'], ['明日 11:00', 'あおば美容室'], ['金 16:30', 'みどり食堂']].map(x => `<div class="li"><time>${x[0]}</time><span>${x[1]}</span></div>`).join('')}</div></div></div>
+      <div class="pn"><h4>ニュース <small>この1週間</small></h4>${['地図アプリで店を比べてから来店する人が増加', 'クチコミへの返信は来店にどう効くか', '飲食店の集客、SNSと地図の使い分け'].map(x => `<div class="li"><span>${x}</span></div>`).join('')}</div>`,
+      '+2EXP　おつかれさま！') },
+  list: { t: '架電リスト', d: '業種・エリア・状態で絞って電話。結果を押すと記録され、かけ直しや診断の案内まで次の動きが自動でつながる。',
+    h: () => win('ENROUND Desk ／ 架電リスト', '架電リスト', `<div class="hd"><b>架電リスト</b><span class="sel">美容・サロン ⌄</span></div>
+      <div class="pn" style="padding:6px 10px"><table class="t"><thead><tr><th>店舗</th><th>業種</th><th>状態</th><th>前回</th></tr></thead><tbody>
+      ${[['あおば美容室', '美容室', '未架電', '', ''], ['さくら整骨院', '整骨院', '診断を見た', 'y', '12/14'], ['みどり食堂', '飲食', '不在・再架電', 'r', '12/10'], ['ひかりネイル', 'ネイル', 'アポ獲得', 'g', '12/09'], ['こもれび鍼灸院', '鍼灸', '未架電', '', '']].map((x, i) => `<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td><span class="tag ${x[3]}" ${i === 0 ? 'data-flip' : ''}>${x[2]}</span></td><td class="en">${x[4]}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="pn"><h4>あおば美容室 <small>電話の結果</small></h4><div style="display:flex;gap:6px;flex-wrap:wrap">${['不在', '担当者不在', 'アポ獲得', '断り', '診断を送る'].map((x, i) => `<span class="tag${i === 2 ? ' y' : ''}">${x}</span>`).join('')}</div></div>`,
+      'Slack #meo：あおば美容室 アポ獲得（佐藤）') },
+  prep: { t: '商談の準備', d: 'お店の情報、診断の点数、これまでのやり取り、確認すること・聞くことを1枚に。',
+    h: () => win('ENROUND Desk ／ 商談の準備', '商談', `<div class="hd"><b>さくら整骨院との商談</b><span class="tag y">今日 14:00</span></div>
+      <div class="two"><div class="pn"><h4>お店のこと</h4><div class="li"><span class="sub">業種</span><span>整骨院</span></div><div class="li"><span class="sub">診断</span><b class="en" style="font-size:18px">62<small class="sub"> / 100</small></b></div><div class="li"><span class="sub">前回</span><span>12/14 診断ページを開いた</span></div></div>
+      <div class="pn"><h4>確認すること</h4>${['今の集客の困りごと', 'クチコミの数と返信の状況', '写真・営業時間が最新か', '決める人は誰か'].map((x, i) => `<div class="ck${i < 2 ? ' done' : ''}"><u></u><span>${x}</span></div>`).join('')}</div></div>
+      <div class="pn"><h4>聞くこと</h4>${['新しいお客さんはどこから来ていますか？', '地図からの電話や経路案内は増えていますか？'].map(x => `<div class="li"><span>${x}</span></div>`).join('')}</div>`) },
+  deal: { t: '顧客・案件', d: '問い合わせから申し込みまで、案件の今の段階が一目で。動いたら担当とSlackに知らせる。',
+    h: () => win('ENROUND Desk ／ 顧客・案件', '顧客・案件', `<div class="hd"><b>顧客・案件</b><span class="sel">MEO ⌄</span></div>
+      <div class="kb">${[['問い合わせ', ['さくら整骨院', 'カフェ こもれび']], ['ご提案中', ['鷺沼ラーメン', '青葉美容室']], ['商談', ['たまプラ歯科']], ['申し込み', []]].map((c, i) => `<div><h5>${c[0]}</h5>${c[1].map((x, j) => `<div class="c" ${i === 2 && j === 0 ? 'data-move' : ''}>${x}</div>`).join('')}</div>`).join('')}</div>`,
+      'たまプラ歯科：お申し込みに進みました') },
+  kpi: { t: '収支・KPI', d: '月ごとの売上・粗利・活動量を自動で集計。目標に対して今どこにいるかがわかる。',
+    h: () => win('ENROUND Desk ／ 収支・KPI', '収支・KPI', `<div class="hd"><b>収支・KPI</b><span class="sel">2026年 ⌄</span></div>
+      <div class="two">${[['今月の粗利', '¥ 418,000'], ['今月の受注', '6 件']].map(x => `<div class="pn"><h4>${x[0]}</h4><b class="en" style="font-size:22px">${x[1]}</b></div>`).join('')}</div>
+      <div class="pn"><h4>月ごとの粗利 <small>7月〜12月</small></h4><div class="cols">${[34, 48, 41, 62, 70, 84].map((h, i) => `<div class="${i === 5 ? 'y' : ''}" data-h="${h}"></div>`).join('')}</div></div>`) },
+  slack: { t: 'Slackへの通知', d: '問い合わせ、診断が見られた、商談の前日、朝のまとめ。大事な動きは事業ごとのチャンネルに届く。',
+    h: () => `<div class="win" data-anim><div class="tb"><i></i><i></i><i></i><span>Slack ／ #meo</span></div><div class="chat" style="padding:14px 16px;min-height:380px">
+      ${[['問い合わせフォームから：ひかりネイル（ネイル・川崎市）', '架電リストに「問い合わせ」で入っています。2〜3日以内に連絡しましょう。'], ['さくら整骨院が診断ページを開きました', '今日のうちに電話すると話が早いです。'], ['明日 11:00 あおば美容室との商談', '準備のページを見ておきましょう。'], ['朝のまとめ', '今日のタスク 4件／かけ直し 5件／承認待ち 1件']].map((x, i) => `<div class="m" data-m="${i}"><div class="av"><i></i></div><div><b>ENROUND Desk</b><small>${9 + i}:0${i}</small><div>${x[0]}</div><div class="sub">${x[1]}</div></div></div>`).join('')}</div></div>` }
+};
+const TOUR = ['home', 'list', 'prep', 'deal', 'kpi', 'slack'];
+function tourHtml(keys) {
+  return `<div class="tour"><ul role="tablist" aria-label="画面">${keys.map((k, i) => `<li><button role="tab" aria-selected="${!i}" data-scr="${k}"><b>${SCREENS[k].t}</b><span>${SCREENS[k].d}</span></button></li>`).join('')}</ul>
+    <div><div data-stage>${SCREENS[keys[0]].h()}</div><p class="sample">画面とデータは見本です</p></div></div>`;
+}
+
+// ===== MEO：地図の検索画面（イメージ） =====
+const SHOPS = [['ひだまり整骨院', 4.1, 38], ['駅前整体センター', 3.9, 112], ['あすなろ接骨院', 4.3, 21], ['さくら整骨院', 4.6, 74], ['こもれび鍼灸院', 4.0, 15]];
+function mapHtml() {
+  const pins = [[22, 30], [62, 22], [40, 64], [70, 58], [30, 82]];
+  return `<div class="win" data-map><div class="tb"><i></i><i></i><i></i><span>地図アプリ：近くの整骨院</span></div><div class="map">
+    <div class="ls"><div class="q">近くの整骨院</div><div class="bf"><button aria-pressed="true" data-bf="0">対策前</button><button aria-pressed="false" data-bf="1">対策後</button></div><div data-shops></div></div>
+    <div class="mp"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g stroke="light-dark(#ffffff,#2a322b)" stroke-width="3" fill="none"><path d="M0 40 L100 34"/><path d="M0 75 L100 70"/><path d="M35 0 L30 100"/><path d="M75 0 L80 100"/></g><path d="M0 55 Q40 50 55 100" stroke="light-dark(#fbe7a1,#4a4224)" stroke-width="5" fill="none"/><rect x="45" y="5" width="18" height="12" fill="light-dark(#cfe8c4,#23331f)"/></svg>
+    ${pins.map((p, i) => `<span class="pin${i === 3 ? ' me' : ''}" style="left:${p[0]}%;top:${p[1]}%"></span>`).join('')}</div></div></div>
+    <p class="sample">動きのイメージです（店名は見本。順位を約束するものではありません）</p>`;
+}
+function drawShops(el, after) {
+  const order = after ? [3, 2, 0, 1, 4] : [0, 1, 2, 4, 3];
+  el.querySelector('[data-shops]').innerHTML = order.map((i, k) => { const s = SHOPS[i], me = i === 3, star = after || !me ? s[1] : 3.6, n = after || !me ? s[2] : 9;
+    return `<div class="shop${me ? ' me' : ''}" style="animation-delay:${k * .08}s"><div><b>${s[0]}</b><div class="st">${'★'.repeat(Math.round(star))}${'☆'.repeat(5 - Math.round(star))}<span>${star.toFixed(1)}（${n}）</span></div><small>${me ? (after ? '写真 48枚・クチコミに返信あり・営業中' : '写真 2枚・営業時間の記載なし') : '営業中・整骨院'}</small></div><div class="ph"></div></div>`; }).join('');
+  el.querySelectorAll('[data-bf]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bf === (after ? '1' : '0'))));
+  const pin = el.querySelector('.pin.me'); if (after && pin) { pin.classList.remove('bump'); void pin.offsetWidth; pin.classList.add('bump'); }
+}
+function diagHtml() {
+  return `<div class="win" data-anim><div class="tb"><i></i><i></i><i></i><span>MEO診断：さくら整骨院</span></div><div style="padding:16px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center">
+    <svg viewBox="0 0 120 120" style="width:100%"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--soft)" stroke-width="11"/><circle data-gauge cx="60" cy="60" r="50" fill="none" stroke="var(--ink)" stroke-width="11" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.6s ease"/><text x="60" y="66" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="30" fill="currentColor" data-count="62">0</text></svg>
+    <div>${[['クチコミへの返信を増やす', '+12'], ['写真を追加する（外観・店内）', '+8'], ['営業時間・休日を最新にする', '+5']].map(x => `<div class="li"><span>${x[0]}</span><b class="en" style="margin-left:auto">${x[1]}</b></div>`).join('')}</div></div></div><p class="sample">診断は見本です</p>`;
+}
+function golfHtml() {
+  return `<div class="win" data-anim><div class="tb"><i></i><i></i><i></i><span>結果発表：秋の仲間コンペ</span></div><div style="padding:14px"><div class="pn">
+    <h4>結果 <small>参加 16名</small></h4><table class="t"><thead><tr><th>順位</th><th>名前</th><th>グロス</th><th>ネット</th></tr></thead><tbody>
+    ${[['1', 'Aさん', 88, '71.2'], ['2', 'Bさん', 92, '72.0'], ['3', 'Cさん', 84, '72.8'], ['4', 'Dさん', 101, '73.4']].map((x, i) => `<tr style="${i ? '' : 'background:color-mix(in srgb,var(--y) 25%,transparent)'}"><td class="en"><b>${x[0]}</b></td><td>${x[1]}</td><td class="en">${x[2]}</td><td class="en">${x[3]}</td></tr>`).join('')}
+    </tbody></table><div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap"><span class="tag y">ドラコン Eさん</span><span class="tag">ニアピン Fさん</span><span class="tag">ブービー Gさん</span></div></div></div></div><p class="sample">結果は見本です</p>`;
+}
+
+// ===== サービス（タブ） =====
+const S_ALL = [
+  { id: 'system', tab: 'システム構築・AI活用', short: '業務アプリとAIで、仕事が回る仕組みを',
+    title: '仕事が回る仕組みを、<br>つくって、運用まで。',
+    lead: '顧客管理、営業の進み具合、タスク、報告、通知。バラバラのスプレッドシートやチャットを、ひとつの業務アプリにまとめます。AIで作るから早く、小さく始めて、使いながら育てられます。',
+    pic: () => SCREENS.kpi.h(), tour: TOUR,
+    rows: [['会社のやり方に合わせた業務アプリ', '営業管理（SFA）、顧客管理（CRM）、タスク、報告、KPI。いま現場で回っている仕事の流れを、そのまま画面にします。Googleのツールの上で動くので、月額費用がかかりにくい形にできます。'],
+      ['AIで、要望から反映までが早い', '「ここをこうしたい」をチャットに書くだけで、改修の準備まで進む運用も作れます。'],
+      ['通知と自動化', 'Slackへの通知、朝のまとめ、期限の知らせ、止まっている案件の洗い出し、バックアップ。人が忘れがちなことを仕組みに任せます。'],
+      ['使い方と権限まで', 'メンバーごとのID・パスワード、事業ごとの見える範囲、ログイン履歴、使い方のマニュアル。運用で困らないところまで整えます。']],
+    flow: [['お話を聞く', '今の仕事の流れと困りごと'], ['小さく作る', 'いちばん効くところから'], ['使ってもらう', '現場の声を集める'], ['育てる', '要望を反映し、自動化を足す']],
+    faq: [['プログラミングの知識がなくても大丈夫ですか？', '大丈夫です。画面を見ながら「ここをこうしたい」と伝えていただければ、こちらで形にします。'], ['今のスプレッドシートはどうなりますか？', 'そのまま使える形で始めることもできます。データを移すかどうかはご相談しながら決めます。'], ['情報の管理は大丈夫ですか？', 'ID・パスワード、権限ごとの見える範囲、ログイン履歴、定期バックアップなど、扱う情報に合わせて仕組みを用意します。']] },
+  { id: 'meo', tab: 'MEO対策', short: '地図で探す人に、選ばれるお店に',
+    title: '地図で探す人に、<br>選ばれるお店へ。',
+    lead: 'お客さんは来る前に、地図アプリでお店を比べています。写真、クチコミとその返信、営業時間。地図での見え方を診断して、すぐにできる改善から一緒に進めます。',
+    pic: () => mapHtml(), tour: ['list', 'prep', 'slack'],
+    rows: [['一般のお客さんが来る商売に', '飲食店、美容室・サロン、整骨院・クリニック、習い事、ジム、学習塾など、地域の一般のお客さん（toC）が来るお店・サービスと特に相性が良い対策です。業種やエリアの決まりはありません。'],
+      ['無料のマップ診断', '地図での見え方を点数にして、改善のポイントと一緒にお送りします。'],
+      ['クチコミと情報を整える', 'クチコミへの返信、写真、営業時間、投稿。お客さんが比べるときに見るところを整えます。'],
+      ['管理ツールの導入支援', '複数のサービスへの情報の反映や、数字の確認ができる店舗向けツールの導入をお手伝いします。']],
+    extra: ['診断は、点数と改善点をセットで', 'いまの見え方を100点満点で数字にして、点が上がる順に「やること」を並べます。お店はスマホでそのまま見られます。', () => diagHtml()],
+    flow: [['無料診断', '見え方を点数に'], ['改善のご提案', 'すぐできること・続けること'], ['導入・設定', '必要に応じてツールを導入'], ['見直し', '数字を見ながら続ける']],
+    faq: [['どんなお店が対象ですか？', '業種の決まりはありません。とくに地域の一般のお客さんが来るお店・サービス（toC）と相性が良いです。'], ['診断にお金はかかりますか？', '無料です。診断のあとに無理な営業はしません。']] },
+  { id: 'golf', tab: 'ゴルフコンペ運営', short: 'コンペの幹事を、まるごとラクに',
+    title: 'ゴルフコンペの幹事、<br>まるごとお任せください。',
+    lead: '日程調整、参加の回答、組み合わせ、当日のスコア、結果発表、参加後のアンケートまで。案内も結果もスマホのページで届くので、幹事さんの手間がぐっと減ります。',
+    pic: () => golfHtml(), tour: ['slack'],
+    rows: [['日程調整と参加の回答', '候補日を送って、みんなの都合をまとめて集計。参加の回答もページで受け付けます。'], ['組み合わせと当日の運営', '組み合わせ、ルール、スコアの集計を用意します。'], ['結果発表のページ', '順位や賞をまとめたページを当日中にお届け。参加後のアンケートで次回をもっと良く。']],
+    flow: [['ご相談', '人数・時期・場所'], ['日程と案内', '日程調整から回答まで'], ['当日', '組み合わせ・スコア'], ['結果発表', '結果ページとアンケート']],
+    faq: [['社内コンペや仲間内のコンペでも頼めますか？', 'はい。人数や形式に合わせてご相談ください。']] }
+];
+let S = S_ALL.filter(s => HIDE.indexOf(s.id) < 0);
+
+// ===== 背景のアニメーション（事業の特徴ごと） =====
+const R = n => Array.from({ length: n }, (_, i) => i);
+const FX = {
+  top: () => `<svg viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice"><g transform="translate(980 330)">${[140, 230, 320, 410].map((r, i) => `<circle class="orb2${i % 2 ? ' r' : ''}" r="${r}"/>`).join('')}${R(6).map(i => `<circle class="nd" r="6" cx="${Math.cos(i) * 230}" cy="${Math.sin(i) * 230}" style="animation-delay:${i * .4}s"/>`).join('')}</g></svg>`,
+  system: () => `<svg viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice">${R(13).map(i => `<path class="ln" d="M${500 + i * 60} 0V700"/>`).join('')}${R(12).map(i => `<path class="ln" d="M500 ${i * 60}H1200"/>`).join('')}
+    ${[['M500 120H740V300H980V480H1200', 0], ['M560 700V540H860V180H1200', 1.5], ['M500 420H680V600H1100V0', 3]].map(x => `<path class="fl" d="${x[0]}" style="animation-delay:-${x[1]}s"/>`).join('')}
+    ${[[740, 120], [740, 300], [980, 300], [980, 480], [860, 540], [860, 180], [680, 420], [680, 600], [1100, 600]].map((p, i) => `<rect class="nd" x="${p[0] - 7}" y="${p[1] - 7}" width="14" height="14" rx="3" style="animation-delay:${i * .35}s"/>`).join('')}</svg>`,
+  meo: () => `<svg viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice"><path class="ln" d="M520 200L1200 160M520 470L1200 430M700 0L660 700M960 0L1000 700"/><path d="M520 560Q800 500 900 700" stroke="color-mix(in srgb,var(--y) 40%,transparent)" stroke-width="14" fill="none"/>
+    ${[[780, 300, 0], [1060, 240, 1.2], [880, 560, 2.4], [640, 380, .6], [1120, 520, 1.8]].map(p => `<g transform="translate(${p[0]} ${p[1]})"><circle class="ring" r="20" style="animation-delay:${p[2]}s"/><g class="drop" style="animation-delay:${p[2]}s"><path d="M0 0C-12-14-16-22-16-30A16 16 0 0 1 16-30C16-22 12-14 0 0Z" fill="${p[0] === 780 ? '#f1b500' : 'var(--r)'}" opacity="${p[0] === 780 ? 1 : .55}"/><circle cy="-30" r="6" fill="#fff"/></g></g>`).join('')}</svg>`,
+  job: () => { const P = [[620, 160], [760, 330], [900, 140], [1040, 300], [880, 520], [1120, 520], [680, 560], [1160, 120]];
+    return `<svg viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice">${[[0, 1], [1, 3], [2, 3], [1, 4], [3, 5], [4, 6], [2, 7]].map((l, i) => `<path class="link" d="M${P[l[0]][0]} ${P[l[0]][1]}L${P[l[1]][0]} ${P[l[1]][1]}" style="animation-delay:${i * .8}s"/>`).join('')}
+    ${P.map((p, i) => `<circle class="dot${i === 1 || i === 3 ? ' y' : ''}" cx="${p[0]}" cy="${p[1]}" r="${i === 1 || i === 3 ? 14 : 10}" style="animation-delay:-${i * .9}s"/>`).join('')}</svg>`; },
+  golf: () => `<svg viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMax slice"><g>${R(2).map(i => `<path class="wave" style="animation-duration:${9 + i * 4}s" d="M0 ${560 + i * 50}${R(12).map(k => ` Q${k * 200 + 50} ${540 + i * 50} ${k * 200 + 100} ${560 + i * 50} T${k * 200 + 200} ${560 + i * 50}`).join('')} V700H0Z"/>`).join('')}</g>
+    <path class="ln" d="M600 560Q820 120 1060 520" stroke-dasharray="4 8"/><circle r="9" fill="#fff" stroke="var(--ink)" stroke-width="1.5"><animateMotion dur="3.6s" repeatCount="indefinite" path="M600 560Q820 120 1060 520" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"/></circle>
+    <path d="M1060 520V400" stroke="var(--ink)" stroke-width="3"/><path d="M1060 400L1110 416L1060 432Z" fill="var(--y)"/><ellipse cx="1060" cy="522" rx="16" ry="5" fill="var(--ink)" opacity=".25"/></svg>`,
+  page: () => `<svg viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice"><g transform="translate(1040 150)">${[90, 160, 230].map((r, i) => `<circle class="orb2${i % 2 ? ' r' : ''}" r="${r}"/>`).join('')}</g></svg>`
+};
+// めぐる曲線（縁がめぐる）
+FX.flow = () => `<svg viewBox="0 0 1200 500" preserveAspectRatio="xMaxYMid slice">${R(5).map(i => { const y = 80 + i * 85; return `<path id="fw${i}" class="fl2${i % 2 ? ' t' : ''}" d="M0 ${y}C300 ${y - 90} 600 ${y + 90} 900 ${y}S1200 ${y - 60} 1300 ${y}" style="animation-delay:-${i * 1.7}s"/>`; }).join('')}
+  ${[0, 2, 4].map((i, k) => `<circle r="${k === 1 ? 6 : 4}" fill="${k === 1 ? 'var(--star)' : 'var(--y)'}"><animateMotion dur="${10 + k * 3}s" begin="-${k * 2}s" repeatCount="indefinite"><mpath href="#fw${i}"/></animateMotion></circle>`).join('')}</svg>`;
+// 重なる円（円×ラウンド）。まわりを星がめぐる
+FX.circle = () => `<svg viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMid slice"><circle class="cc" cx="860" cy="300" r="190"/><circle class="cc b" cx="1060" cy="300" r="190"/>
+  <circle r="7" fill="var(--star)"><animateMotion dur="14s" repeatCount="indefinite" path="M860 110a190 190 0 1 1 -0.1 0"/></circle>
+  <circle r="5" fill="var(--y)"><animateMotion dur="18s" begin="-6s" repeatCount="indefinite" path="M1060 490a190 190 0 1 1 0.1 0"/></circle></svg>`;
+// つながる点（ご縁の星座）
+FX.web = () => { const P = [[560, 120], [700, 60], [820, 190], [960, 90], [1100, 170], [640, 300], [780, 380], [930, 300], [1080, 360], [700, 520], [880, 560], [1040, 500], [1160, 280]];
+  const E = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [2, 7], [6, 7], [7, 8], [4, 12], [8, 12], [6, 9], [9, 10], [10, 11], [8, 11]];
+  return `<svg viewBox="0 0 1200 640" preserveAspectRatio="xMaxYMid slice">${E.map((e, i) => `<line class="ed" x1="${P[e[0]][0]}" y1="${P[e[0]][1]}" x2="${P[e[1]][0]}" y2="${P[e[1]][1]}" style="animation-delay:-${(i * 1.3) % 8}s"/>`).join('')}
+  ${P.map((p, i) => `<circle class="dot${i % 4 === 0 ? ' y' : ''}" cx="${p[0]}" cy="${p[1]}" r="${i % 4 === 0 ? 6 : 4}" style="animation-delay:-${i * .7}s"/>`).join('')}</svg>`; };
+// 星（アイコンの星）がまたたく
+FX.stars = () => `<svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">${[[120, 90, 1], [300, 380, .6], [520, 140, .8], [700, 420, .5], [860, 80, 1.2], [1000, 300, .7], [1130, 130, .9], [420, 260, .5], [960, 450, .6], [220, 220, .4]].map((p, i) => `<path class="st" transform="translate(${p[0]} ${p[1]}) scale(${p[2]})" d="M0-14L3.5-3.5L14 0L3.5 3.5L0 14L-3.5 3.5L-14 0L-3.5-3.5Z" style="animation-delay:-${i * .9}s;animation-duration:${3 + (i % 3)}s"/>`).join('')}</svg>`;
+const fx = (k, full) => `<div class="fx${full ? ' full' : ''}" aria-hidden="true">${(FX[k] || FX.page)()}</div>`;
+
+// ===== お知らせ・ブログ（見本。のちほどアプリから書けるようにする） =====
+let POSTS = [
+  { id: 'n3', date: '2026.12.16', cat: 'お知らせ', title: 'ホームページを公開しました', body: [['', 'ENROUNDのホームページを公開しました。システム構築・AI活用、MEO対策、ゴルフコンペ運営のサービスについて、実際に使っている業務アプリの画面とあわせてご紹介しています。'], ['', 'ご相談は、ページ下のお問い合わせフォームから受け付けています。']] },
+  { id: 'b2', date: '2026.12.10', cat: 'ブログ', title: '地図アプリで選ばれるお店が、まずやっている3つのこと', body: [['', '近くのお店を探すとき、多くの人は地図アプリで候補を比べてから向かいます。ここで見られているのは、広告よりも「いまのお店の様子」です。'], ['1. 写真を新しくしておく', '外観、店内、メニューやサービスの様子。最初に目に入る写真が古いと、それだけで候補から外れることがあります。'], ['2. クチコミに返信する', '良いクチコミにも、厳しいクチコミにも、短くていいので返信を。お店の人柄が伝わり、次に来る人の安心につながります。'], ['3. 営業時間と休日を正しく', '「行ったら閉まっていた」は、いちばん避けたい体験です。祝日や年末年始の営業時間も忘れずに。']] },
+  { id: 'b1', date: '2026.12.03', cat: 'ブログ', title: 'スプレッドシートでの管理が限界になったら考えること', body: [['', 'はじめはスプレッドシートで十分でも、人や案件が増えると「どれが最新かわからない」「誰が何をやっているか見えない」が起き始めます。'], ['まずは流れを書き出す', 'いきなり道具を変える前に、問い合わせから契約までの流れと、そのとき誰が何を見ているかを紙に書き出してみると、困っているところがはっきりします。'], ['小さく画面にする', 'いちばん困っているところだけを画面にして、通知を足す。全部を一度に変えないほうが、現場に定着します。']] }
+];
+function newsList(cat) {
+  const list = POSTS.filter(p => !cat || p.cat === cat);
+  return `<div class="news">${list.map(p => `<a href="#${p.id}"><time>${p.date}</time><span class="cat${p.cat === 'ブログ' ? ' blog' : ''}">${p.cat}</span><b>${esc(p.title)}</b></a>`).join('')}</div>`;
+}
+function newsView() {
+  return `<section class="pghead">${fx('web')}<div class="wrap"><div class="eyebrow"><i></i>NEWS</div><h1>お知らせ・ブログ</h1><p class="sub">ENROUNDからのお知らせと、仕事の仕組みづくりやお店の集客についての記事です。</p></div></section>
+  <section class="band"><div class="wrap"><div class="filt">${['すべて', 'お知らせ', 'ブログ'].map((c, i) => `<button data-filt="${i ? c : ''}" aria-pressed="${!i}">${c}</button>`).join('')}</div><div data-newslist>${newsList('')}</div><p class="sample">記事は見本です</p></div></section>`;
+}
+function postView(p) {
+  return `<article class="post"><div class="meta"><time class="en">${p.date}</time><span class="cat${p.cat === 'ブログ' ? ' blog' : ''}">${p.cat}</span></div><h1>${esc(p.title)}</h1>
+    ${p.body.map(b => (b[0] ? `<h2>${esc(b[0])}</h2>` : '') + `<p>${esc(b[1])}</p>`).join('')}
+    <p style="margin-top:40px"><a class="btn o" href="#news">お知らせ・ブログの一覧へ</a></p></article>`;
+}
+
+// ===== 採用 =====
+let JOBS = [
+  { t: '営業・架電メンバー（MEO）', k: '業務委託／リモート', d: 'お店に電話して、地図での見え方の無料診断をご案内します。トークや診断の仕組みは用意しています。', w: ['スマホとPCがあればどこからでも', '週2日・1日2時間からOK', '報酬は面談でご説明します'] },
+  { t: 'システム構築・AI活用のメンバー', k: '業務委託／リモート', d: 'お客さまの業務アプリづくりと運用を一緒に進めます。Google Apps Script や AI を使った開発に興味がある方。', w: ['経験は問いません（学ぶ意欲を重視）', '作ったものがすぐ現場で使われます', '報酬は面談でご説明します'] },
+  { t: 'ゴルフコンペの運営スタッフ', k: '業務委託／単発OK', d: 'コンペ当日の受付、組み合わせ、スコアの集計などを手伝っていただきます。', w: ['ゴルフが好きな方歓迎', '開催日だけの参加でOK', '報酬は面談でご説明します'] },
+];
+function recruitView() {
+  return `<section class="hero">${fx('job')}<div class="wrap" style="padding-bottom:56px"><div class="rv" style="max-width:760px"><div class="eyebrow"><i></i>RECRUIT</div><h1>仕組みの上で、<br>自分のペースで働く。</h1>
+    <p class="lead">ENROUNDのメンバーは、業務委託・副業で関わっている人が中心です。タスク、報告、報酬の記録まで ENROUND Desk にまとまっているので、はじめてでも迷わず動けます。</p>
+    <div class="acts"><a class="btn y" href="#contact" data-pick="recruit">応募する</a></div></div></div></section>
+  <section class="band soft"><div class="wrap"><h2 class="rv" data-en="JOBS">募集しているお仕事</h2><div class="jobs">${JOBS.map(j => `<div class="job rv"><span class="cat">${j.k}</span><h3>${j.t}</h3><p>${j.d}</p><ul>${j.w.map(x => `<li>${x}</li>`).join('')}</ul><a class="btn o" href="#contact" data-pick="recruit" data-job="${esc(j.t)}" style="justify-self:start;min-height:44px">このお仕事に応募</a></div>`).join('')}</div></div></section>
+  <section class="band"><div class="wrap split" style="align-items:start"><div class="rv"><h2 data-en="WORK STYLE">働き方</h2><p class="sub">ログインすると、その日にやることと目標がホームに出ます。電話の結果や報告はボタンひとつで記録され、報酬もアプリで確かめられます。</p></div><div class="rv">${SCREENS.home.h()}<p class="sample">画面とデータは見本です</p></div></div></section>
+  <section class="band soft"><div class="wrap"><h2 class="rv" data-en="FLOW">選考の流れ</h2><div class="flow rv">${[['応募', 'フォームから'], ['面談', 'オンラインで30分ほど'], ['お試し', '実際の仕事を少しだけ'], ['スタート', 'IDを発行して開始']].map((x, i) => `<div><small>STEP ${i + 1}</small><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div></section>`;
+}
+
+// ===== 会社概要（個人事業のあいだは「事業者情報」） =====
+const CORP = () => CO.type === '法人';
+// type：個人事業（法人化まで）か法人。見出しが切り替わる（ENROUND Desk の「ホームページ」→「会社概要」で変える）
+let CO = { type: '個人事業', name: 'ENROUND', rep: '', founded: '', address: '神奈川県川崎市宮前区鷺沼3丁目', access: '東急田園都市線 鷺沼駅 徒歩5分' };
+let FEAT = { news: true, blog: true, recruit: true };
+let LINKS = { sns: {}, lps: [] };
+const SNS_L = { instagram: 'Instagram', x: 'X', threads: 'Threads', tiktok: 'TikTok', line: 'LINE', youtube: 'YouTube', facebook: 'Facebook', note: 'note' };
+const safeUrl = u => /^https:[/][/][^\s<>"]+$/.test(String(u || ''));
+let ABOUT = { greeting: '私たちは、副業で始めたいくつかの事業を少人数で回すために、自分たちの業務アプリを作るところから始まりました。電話の記録、お客さまとのやり取り、毎月の数字。バラバラだったものをひとつにまとめたことで、仲間と同じ方向を向いて動けるようになりました。\n\n大切にしているのは、近くにいる人たちがちゃんと幸せになることです。お客さま、一緒に働く仲間、その先にいる人たち。関わる人みんなにとって良い形を、仕組みでつくっていきます。',
+  signer: 'ENROUND', origin: 'ENROUND（エンラウンド）には、2つの意味を込めました。\n\nひとつは「縁（エン）×ラウンド」。ゴルフの「ラウンド」のように、人と人との「ご縁」がめぐり、つながっていくイメージです。\n\nもうひとつは「円（エン）×ラウンド」。輪になって広がるコミュニティや、お金や価値がめぐり続ける仕組み（シナジー）をつくっていきたい、という思いです。' };
+const paras = t => String(t || '').split(/\n{2,}/).map(x => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
+function aboutView() {
+  return `<section class="pghead">${fx('flow')}<div class="wrap"><div class="eyebrow"><i></i>MESSAGE</div><h1>ご縁が、めぐって、輪になる。</h1></div></section>
+  <section class="band"><div class="wrap split" style="align-items:start"><div class="rv"><h2 data-en="MESSAGE">代表あいさつ</h2></div>
+    <div class="rv letter">${paras(ABOUT.greeting)}<p style="text-align:right;color:var(--ink);font-weight:700;margin-top:24px">${esc(ABOUT.signer)}</p></div></div></section>
+  <section class="band soft"><div class="wrap split">
+    <div class="rv"><svg viewBox="0 0 400 260" style="width:100%;max-width:520px" aria-label="ENとROUNDの重なり">
+      <circle cx="150" cy="130" r="100" fill="none" stroke="var(--ink)" stroke-width="3"><animate attributeName="r" values="96;104;96" dur="6s" repeatCount="indefinite"/></circle>
+      <circle cx="250" cy="130" r="100" fill="none" stroke="var(--y)" stroke-width="6"><animate attributeName="r" values="104;96;104" dur="6s" repeatCount="indefinite"/></circle>
+      <text x="110" y="142" font-family="Manrope" font-weight="800" font-size="40" fill="currentColor">EN</text><text x="232" y="142" font-family="Manrope" font-weight="800" font-size="34" fill="currentColor">ROUND</text>
+      <text x="104" y="172" font-size="16" fill="currentColor" opacity=".6">縁・円</text><text x="236" y="172" font-size="16" fill="currentColor" opacity=".6">ラウンド・めぐる</text></svg></div>
+    <div class="rv"><h2 data-en="ORIGIN">${CORP() ? '社名' : '名前'}の由来</h2>${paras(ABOUT.origin)}</div></div></section>`;
+}
+function companyView() {
+  return `<section class="pghead">${fx('circle')}<div class="wrap"><div class="eyebrow"><i></i>COMPANY</div><h1>${CORP() ? '会社概要' : '事業者情報'}</h1></div></section>
+  <section class="band"><div class="wrap split" style="align-items:start"><div class="rv"><h2>小さな仕事も、<br>ちゃんと回る形に。</h2><p class="sub">ENROUNDは、自分たちで作った業務アプリで複数の事業を回しながら、その仕組みづくりをお客さまにもお届けしています。</p></div>
+    <dl class="co rv">
+      <div><dt>${CORP() ? '会社名' : '屋号'}</dt><dd>${esc(CO.name)}</dd></div>
+      ${CORP() ? '' : `<div><dt>形態</dt><dd>個人事業</dd></div>`}
+      ${CO.rep ? `<div><dt>${CORP() ? '代表社員' : '代表者'}</dt><dd>${esc(CO.rep)}</dd></div>` : ''}
+      ${CO.founded ? `<div><dt>${CORP() ? '設立' : '開業'}</dt><dd>${esc(CO.founded)}</dd></div>` : ''}
+      <div><dt>所在地</dt><dd>${esc(CO.address)}${CO.access ? `<br><span class="sub">${esc(CO.access)}</span>` : ''}</dd></div>
+      <div><dt>事業内容</dt><dd>${S.map(s => `<a href="#${s.id}">${esc(s.tab)}</a>`).join('<br>')}</dd></div>
+      <div><dt>お問い合わせ</dt><dd><a href="#contact">お問い合わせフォーム</a>から受け付けています</dd></div>
+    </dl></div></section>`;
+}
+
+// ===== トップ =====
+function orbit() {
+  const n = S.length;
+  return `<div class="orbitwrap"><div class="o"></div><div class="pl"></div><div class="pl" style="animation-delay:1.6s"></div><div class="rot">
+    ${S.map((s, i) => { const a = i / n * Math.PI * 2 - Math.PI / 2; return `<a class="n" href="#${s.id}" style="left:${50 + 41 * Math.cos(a)}%;top:${50 + 41 * Math.sin(a)}%">${esc(s.tab)}</a>`; }).join('')}
+    </div><div class="core"><div>ENROUND<br>Desk<small>ひとつの業務アプリ</small></div></div></div>`;
+}
+function topView() {
+  return `<section class="hero" id="top">${fx('top')}<div class="wrap">
+    <div class="rv" style="max-width:860px"><div class="eyebrow"><i></i>EN × ROUND</div>
+      <h1>ご縁を、めぐらせる。<br><span class="h1en">Connecting people, circulating value.</span></h1>
+      <p class="lead">ENROUNDは、自分たちで作った業務アプリ「ENROUND Desk」で、${S.filter(x => x.id !== 'system').map(x => esc(x.tab.replace(/（.*）/, ''))).join('・')}を回しています。その仕組みづくりを、あなたの会社にも。</p>
+      <div class="acts"><a class="btn y" href="#contact">相談してみる</a><a class="btn o" href="#system">仕組みづくりを見る</a></div></div>
+    <div class="rv">${SCREENS.home.h()}<p class="sample">画面とデータは見本です</p></div></div></section>
+  <section class="band hx">${fx('flow')}<div class="wrap"><h2 class="rv" data-en="PRODUCT">画面で見る ENROUND Desk</h2><p class="sub rv" style="max-width:40em">営業のリストから商談、顧客、数字、通知まで。ENROUNDの毎日の仕事は、この画面で回っています。</p>
+    <div class="rv">${tourHtml(TOUR)}</div></div></section>
+  <section class="band soft hx" id="services" style="scroll-margin-top:72px">${fx('circle')}<div class="wrap split">
+    <div class="rv">${orbit()}</div>
+    <div class="rv"><h2 data-en="BUSINESS">${S.length}つの事業を、<br>ひとつの仕組みで。</h2><p class="sub">新しい事業を始めるときも、同じ業務アプリにタブを足すだけ。自分たちで使って良かった仕組みを、そのままお客さまに届けています。</p>
+      <div class="svcl">${S.map(s => `<a href="#${s.id}"><div><b>${esc(s.tab)}</b><span>${esc(s.short)}</span></div></a>`).join('')}</div></div></div></section>
+  ${PAGES.news && POSTS.length ? `<section class="band"><div class="wrap split" style="align-items:start"><div class="rv"><h2 data-en="NEWS">お知らせ・ブログ</h2><a class="btn o" href="#news">一覧を見る</a></div><div class="rv">${newsList('')}</div></div></section>` : ''}
+  ${PAGES.recruit ? `<section class="band ink hx" style="background:linear-gradient(140deg,#0f3d33,#163f55);color:#eef6f2">${fx('stars', true)}<div class="wrap split"><div class="rv"><h2 data-en="RECRUIT">一緒に働く人を<br>募集しています</h2><p style="color:#b9d3ca">業務委託・副業から。仕組みの上で、自分のペースで。</p></div><div class="rv"><a class="btn y" href="#recruit">採用ページへ</a></div></div></section>` : ''}`;
+}
+function svcView(s) {
+  return `<section class="hero">${fx(s.id)}<div class="wrap split" style="align-items:end">
+    <div class="rv"><div class="eyebrow"><i></i>${esc(s.tab)}</div><h1>${s.title}</h1><p class="lead">${esc(s.lead)}</p>
+      <div class="acts"><a class="btn y" href="#contact" data-pick="${s.id}">${s.id === 'meo' ? '無料診断を申し込む' : 'この内容で相談する'}</a></div></div>
+    <div class="rv" style="padding-bottom:44px">${s.pic()}</div></div></section>
+  <section class="band soft"><div class="wrap split" style="align-items:start"><h2 class="rv" data-en="SERVICE">できること</h2>
+    <div class="rows rv">${s.rows.map(r => `<div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div></div>
+    ${s.extra ? `<div class="wrap split" style="margin-top:64px"><div class="rv"><h3 style="font-size:24px">${esc(s.extra[0])}</h3><p class="sub">${esc(s.extra[1])}</p></div><div class="rv">${s.extra[2]()}</div></div>` : ''}</section>
+  <section class="band"><div class="wrap"><h2 class="rv" data-en="SCREEN">使っている画面</h2><p class="sub rv">このサービスも ENROUND Desk で回しています。</p><div class="rv">${tourHtml(s.tour)}</div></div></section>
+  <section class="band soft"><div class="wrap"><h2 class="rv" data-en="FLOW">進め方</h2>
+    <div class="flow rv">${s.flow.map((x, i) => `<div><small>STEP ${i + 1}</small><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></div></section>
+  <section class="band"><div class="wrap split" style="align-items:start"><h2 class="rv" data-en="FAQ">よくあるご質問</h2>
+    <div class="faq rv">${s.faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div></div></section>
+  <section class="band yl"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+    <h2 style="margin:0">${esc(s.tab)}のご相談はこちら</h2><a class="btn" href="#contact" data-pick="${s.id}">お問い合わせ</a></div></section>`;
+}
+
+// ===== 動き =====
+function toast(el) { const t = el.querySelector('[data-toast]'); if (!t) return; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 4500); }
+function play(el) {
+  if (!el || el.dataset.played) return; el.dataset.played = '1';
+  el.querySelectorAll('[data-w]').forEach(b => setTimeout(() => b.style.width = b.dataset.w + '%', 200));
+  el.querySelectorAll('[data-h]').forEach((b, i) => setTimeout(() => b.style.height = b.dataset.h + '%', 120 * i));
+  el.querySelectorAll('[data-count]').forEach(n => { const to = Number(n.dataset.count), t0 = performance.now();
+    const f = t => { const r = Math.min(1, (t - t0) / 1400); n.textContent = Math.round(to * (1 - (1 - r) ** 3)); if (r < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  const g = el.querySelector('[data-gauge]'); if (g) setTimeout(() => g.style.strokeDashoffset = 314 * (1 - .62), 100);
+  el.querySelectorAll('[data-m]').forEach((m, i) => setTimeout(() => m.classList.add('on'), 400 + i * 700));
+  const cks = el.querySelectorAll('[data-ck]');
+  if (cks.length) [1, 0].forEach((k, i) => setTimeout(() => { cks[k].classList.add('done'); const d = el.querySelector('[data-done]'); if (d) d.textContent = (2 + i) + '/5 完了'; if (i === 1) toast(el); }, 1400 + i * 1100));
+  const fl = el.querySelector('[data-flip]'); if (fl) setTimeout(() => { fl.textContent = 'アポ獲得'; fl.className = 'tag g'; toast(el); }, 1500);
+  const pm = el.querySelector('[data-pickme]'); if (pm) setTimeout(() => { pm.className = 'tag y'; toast(el); }, 1500);
+  const mv = el.querySelector('[data-move]'); if (mv) setTimeout(() => { const to = mv.closest('.kb').lastElementChild; mv.style.opacity = 0; setTimeout(() => { to.appendChild(mv); mv.style.opacity = 1; toast(el); }, 500); }, 1500);
+  if (el.querySelector('[data-shops]')) { drawShops(el, false); setTimeout(() => drawShops(el, true), 2400); }
+}
+
+// ===== 画面の切り替え（#system など） =====
+let pick = '';
+const PAGES_ALL = { company: ['事業者情報', companyView], about: ['代表あいさつ', aboutView], news: ['お知らせ', newsView], recruit: ['採用', recruitView] };
+let PAGES = PAGES_ALL;
+function render() {
+  const h = location.hash.slice(1), s = S.find(x => x.id === h), post = POSTS.find(x => x.id === h);
+  if (h === 'contact' && $('main').innerHTML.trim()) { $('contact').scrollIntoView(); return; }
+  const cur = s ? s.id : post ? 'news' : PAGES[h] ? h : '';
+  $('main').innerHTML = s ? svcView(s) : post ? postView(post) : PAGES[h] ? PAGES[h][1]() : topView();
+  $('tabs').innerHTML = [['', '事業・サービス', '#services'], ...['company', 'news', 'recruit'].filter(k => PAGES[k]).map(k => [k, PAGES[k][0], '#' + k])]
+    .map(([k, l, href]) => `<a href="${href}"${k && cur === k || (!k && s) ? ' aria-current="page"' : ''}>${l}</a>`).join('');
+  closeMenu();
+  if (s) choose(s.id); else if (cur === 'recruit') choose('recruit');
+  if (h === 'contact') $('contact').scrollIntoView(); else if (h === 'services') setTimeout(() => { const x = document.getElementById('services'); if (x) x.scrollIntoView(); }); else window.scrollTo(0, 0);
+  observe();
+  hit(post ? post.id : cur || (h === 'contact' ? 'contact' : 'top'));
+}
+// ===== デスク（ENROUND Desk）で決めた中身を読み込む。読めないときは、このファイルに書いてある中身のまま =====
+const SRC = ((new URLSearchParams(location.search).get('s') || (() => { try { const h = new URL(document.referrer).hostname; if (!h || h === location.hostname) return '';
+  const m = [['google', 'google'], ['yahoo', 'yahoo'], ['bing', 'bing'], ['instagram', 'instagram'], ['facebook', 'facebook'], ['t.co', 'x'], ['twitter', 'x'], ['x.com', 'x'], ['line', 'line'], ['threads', 'threads'], ['tiktok', 'tiktok']].find(x => h.indexOf(x[0]) >= 0);
+  return m ? m[1] : h; } catch (e) { return ''; } })()) || '').replace(/[^\w\-.]/g, '').slice(0, 30);
+let lastHit = '';
+function hit(page) { if (!ENDPOINT || page === lastHit) return; lastHit = page; try { new Image().src = APP + '?hit=' + encodeURIComponent(page) + (SRC ? '&s=' + encodeURIComponent(SRC) : ''); } catch (e) {} }
+function applyCfg(c) {
+  if (!c || !c.services) return;
+  S = S_ALL.filter(s => HIDE.indexOf(s.id) < 0 && c.services[s.id] !== false);
+  if (c.company && c.company.name) CO = c.company;
+  PAGES_ALL.company[0] = CORP() ? '会社概要' : '事業者情報';
+  if (c.features) FEAT = c.features;
+  if (c.about && c.about.greeting) ABOUT = c.about;
+  if (c.links) LINKS = { sns: c.links.sns || {}, lps: (c.links.lps || []).filter(x => safeUrl(x.u)) };
+  if (Array.isArray(c.jobs)) JOBS = c.jobs.filter(j => j.open !== false);
+  if (Array.isArray(c.posts) && c.posts.length) POSTS = c.posts;
+  POSTS = POSTS.filter(p => (p.cat !== 'ブログ' || FEAT.blog) && (p.cat !== 'お知らせ' || FEAT.news));
+  PAGES = Object.fromEntries(Object.entries(PAGES_ALL).filter(([k]) => k === 'company' || k === 'about' || (k === 'news' ? FEAT.news || FEAT.blog : FEAT[k] !== false)));
+  if (c.seo) { if (c.seo.title) document.title = c.seo.title; const m = document.querySelector('meta[name=description]'); if (m && c.seo.description) m.content = c.seo.description; }
+  const b = $('banner');
+  if (c.banner && c.banner.text) { b.hidden = false; b.innerHTML = c.banner.link && /^(https:[/][/]|#)/.test(c.banner.link) ? `<a href="${esc(c.banner.link)}">${esc(c.banner.text)}</a>` : esc(c.banner.text); }
+  footerNav(); choose(pick && S.some(s => s.id === pick) ? pick : '');
+  render();
+}
+// SNS（URLが入っているものだけ）と、ほかのページへのリンク
+function snsHtml() { const a = Object.keys(SNS_L).filter(k => safeUrl(LINKS.sns[k])); return a.length ? `<div class="snsrow">${a.map(k => `<a href="${esc(LINKS.sns[k])}" target="_blank" rel="noopener">${SNS_L[k]}</a>`).join('')}</div>` : ''; }
+const lpLi = () => LINKS.lps.map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)} ↗</a></li>`).join('');
+function footerNav() {
+  const page = k => PAGES[k] ? `<li><a href="#${k}">${PAGES[k][0]}</a></li>` : '';
+  $('fnav').innerHTML = `<div class="sitemap">
+    <div><h3>事業・サービス</h3><ul>${S.map(s => `<li><a href="#${s.id}">${esc(s.tab)}</a></li>`).join('')}</ul></div>
+    <div><h3>${CORP() ? '会社情報' : '事業者情報'}</h3><ul>${page('company')}${page('about')}</ul></div>
+    <div><h3>お知らせ・採用</h3><ul>${page('news')}${page('recruit')}<li><a href="#contact">お問い合わせ</a></li></ul></div>
+    ${LINKS.lps.length ? `<div><h3>リンク</h3><ul>${lpLi()}</ul></div>` : ''}</div>`;
+  $('fsns').innerHTML = snsHtml();
+  $('fco').textContent = '© ' + (CO.name || 'ENROUND');
+  menuList();
+}
+// 全画面メニュー
+function menuList() {
+  const page = k => PAGES[k] ? `<a href="#${k}">${PAGES[k][0]}</a>` : '';
+  $('mlist').innerHTML = `<a href="#top">ホーム</a>
+    <details><summary>事業・サービス</summary><div class="sub">${S.map(s => `<a href="#${s.id}">${esc(s.tab)}</a>`).join('')}</div></details>
+    ${page('company')}${page('about')}${page('news')}${page('recruit')}`;
+  const sns = snsHtml();
+  $('mext').innerHTML = (LINKS.lps.length ? `<h3>LINKS</h3><div class="snsrow">${LINKS.lps.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join('')}</div>` : '') + (sns ? `<h3>FOLLOW US</h3>${sns}` : '');
+}
+function openMenu() { $('menu').classList.add('open'); $('menu').setAttribute('aria-hidden', 'false'); $('mopen').setAttribute('aria-expanded', 'true'); document.body.classList.add('lock'); setTimeout(() => $('mclose').focus(), 50); }
+function closeMenu() { if (!$('menu').classList.contains('open')) return; $('menu').classList.remove('open'); $('menu').setAttribute('aria-hidden', 'true'); $('mopen').setAttribute('aria-expanded', 'false'); document.body.classList.remove('lock'); $('mopen').focus(); }
+$('mopen').addEventListener('click', openMenu); $('mclose').addEventListener('click', closeMenu);
+$('menu').addEventListener('click', e => { if (e.target.closest('#menu a')) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+  e.target.classList.add('on'); e.target.querySelectorAll('[data-anim],[data-map]').forEach(play); io.unobserve(e.target); }), { threshold: .15 }) : null;
+function observe() { document.querySelectorAll('.rv:not(.on)').forEach(el => io ? io.observe(el) : (el.classList.add('on'), el.querySelectorAll('[data-anim],[data-map]').forEach(play))); }
+
+// ===== お問い合わせ =====
+const EXTRA = {
+  meo: `<div class="two"><label>業種<select id="f-industry">${['飲食', '美容・サロン', '整骨院・クリニック', 'その他'].map(x => `<option>${x}</option>`).join('')}</select></label><label>エリア <small>任意</small><input id="f-area" placeholder="例：川崎市宮前区"></label></div>`,
+  golf: `<div class="two"><label>人数の目安 <small>任意</small><input id="f-size" inputmode="numeric" placeholder="例：16人"></label><label>時期 <small>任意</small><input id="f-when" placeholder="例：春ごろ"></label></div>`,
+  recruit: `<label>希望するお仕事 <small>任意・お話を聞いてから決めても大丈夫です</small><select id="f-job"><option value="">まだ決めていない</option>${JOBS.map(j => `<option>${j.t}</option>`).join('')}</select></label>`,
+  system: `<label>今使っているもの <small>任意</small><input id="f-tools" placeholder="例：スプレッドシート、LINE、Slack"></label>`
+};
+const RECRUIT = { id: 'recruit', tab: '採用への応募' };
+function choose(id, job) {
+  pick = id;
+  $('chips').innerHTML = S.concat(PAGES.recruit ? [RECRUIT] : []).map(s => `<button type="button" data-c="${s.id}" aria-pressed="${s.id === pick}">${esc(s.tab)}</button>`).join('');
+  $('f-company').placeholder = id === 'recruit' ? '今のご所属（会社名・学校名など。なければ「なし」）' : '個人の方は「個人」とご記入ください';
+  if (job) setTimeout(() => { const j = $('f-job'); if (j) j.value = job; });
+  $('extra').innerHTML = EXTRA[id] || ''; $('extra').style.display = EXTRA[id] ? 'grid' : 'none';
+}
+const v = id => { const el = $(id); return el ? el.value.trim() : ''; };
+async function send(e) {
+  e.preventDefault();
+  const m = $('msg'), say = (t, ok) => { m.className = 'msg ' + (ok ? 'ok' : 'ng'); m.textContent = t; };
+  const d = { tab: pick, person: v('f-person'), company: v('f-company'), phone: v('f-phone'), email: v('f-email'), website: v('f-website'), store: v('f-company'), industry: v('f-industry'), area: v('f-area'), kind: v('f-kind'), budget: v('f-budget'), when: v('f-when'),
+    note: [v('f-size') ? '人数：' + v('f-size') : '', v('f-tools') ? '今使っているもの：' + v('f-tools') : '', v('f-job') ? '希望：' + v('f-job') : '', v('f-note')].filter(Boolean).join(' / '), src: SRC };
+  if (!pick) return say('ご相談のサービスを選んでください');
+  if (!d.person || !d.company || !d.phone || !d.email) return say('お名前・会社名（店舗名）・電話番号・メールアドレスを入れてください');
+  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(d.email)) return say('メールアドレスを見直してください');
+  if (!/^[\d\-+() ]{9,20}$/.test(d.phone)) return say('電話番号を見直してください');
+  if (!ENDPOINT) return say('プレビューのため送信はしていません。公開後は、この内容が担当に届きます。', true);
+  $('send').disabled = true; $('send').textContent = '送信しています…';
+  try {
+    const body = new URLSearchParams(d);
+    let r;
+    try { r = await (await fetch(ENDPOINT, { method: 'POST', body: body })).json(); }
+    catch (x) { await fetch(ENDPOINT, { method: 'POST', body: body, mode: 'no-cors' }); r = { ok: true }; }
+    if (!r.ok) throw new Error(r.error || '送れませんでした');
+    $('form').reset(); choose(pick);
+    say('送信しました。2〜3営業日以内に担当からご連絡します。ありがとうございました。', true);
+  } catch (x) { say(x.message || '送れませんでした。時間をおいてもう一度お試しください。'); }
+  $('send').disabled = false; $('send').textContent = '送信する';
+}
+
+// ===== イベント =====
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-c]'); if (c) choose(c.dataset.c);
+  const a = e.target.closest('[data-pick]'); if (a) choose(a.dataset.pick, a.dataset.job);
+  const f = e.target.closest('[data-filt]'); if (f) { f.parentNode.querySelectorAll('[data-filt]').forEach(b => b.setAttribute('aria-pressed', String(b === f))); document.querySelector('[data-newslist]').innerHTML = newsList(f.dataset.filt); }
+  const t = e.target.closest('[data-scr]');
+  if (t) { const box = t.closest('.tour'); box.querySelectorAll('[data-scr]').forEach(b => b.setAttribute('aria-selected', String(b === t)));
+    const st = box.querySelector('[data-stage]'); st.innerHTML = SCREENS[t.dataset.scr].h(); st.querySelectorAll('[data-anim]').forEach(play); }
+  const bf = e.target.closest('[data-bf]'); if (bf) drawShops(bf.closest('[data-map]'), bf.dataset.bf === '1');
+});
+$('form').addEventListener('submit', send);
+footerNav();
+$('contact').querySelectorAll('.wrap > *').forEach(x => x.classList.add('rv'));
+$('contact').insertAdjacentHTML('afterbegin', fx('web'));
+window.addEventListener('hashchange', render);
+choose('');
+render();
+if (ENDPOINT) fetch(APP + '?site=1').then(r => r.json()).then(applyCfg).catch(() => {});
+}
+</script>
+
+<style>
+/* トーン：テンプレート感を消す（角を立てる・太字を抑える・英字の小見出し・飾りを減らす） */
+h1{font-weight:700;letter-spacing:.1em;line-height:1.5;font-size:clamp(30px,4.6vw,50px)}
+h1 .h1en{display:block;margin-top:14px;font:500 clamp(14px,1.6vw,17px) Manrope,sans-serif;letter-spacing:.14em;color:var(--sub)}
+h2{font-weight:700;letter-spacing:.08em;line-height:1.55}
+h2[data-en]::before{content:attr(data-en);display:block;font:600 13px Manrope,sans-serif;letter-spacing:.32em;color:var(--y);margin-bottom:12px}
+h3{letter-spacing:.06em}
+.btn{border-radius:0;letter-spacing:.14em;font-weight:700;min-height:54px;padding:0 32px}
+.btn::after{content:"›";font:400 22px/1 Manrope,sans-serif;margin-top:-2px}
+.btn.o{border-width:1px}
+.eyebrow{font:600 13px Manrope,sans-serif;letter-spacing:.32em;color:var(--y)}
+.eyebrow i{display:none}
+.hero{background:none!important}
+.hero .fx{opacity:.45}.pghead .fx{opacity:.8}
+.band .fx .cc{opacity:.18}.band .fx .ed{animation-name:edge2}@keyframes edge2{20%,60%{opacity:.25}80%,100%{opacity:0}}
+#contact .fx{opacity:.6}
+.job,.chips button,.filt button,.bf button,.form input,.form select,.form textarea{border-radius:0}
+.cat{border-radius:0;letter-spacing:.1em}
+.sub,.lead{letter-spacing:.04em}
+#menu{background:#1d7a62}
+#menu .list>a,#menu details>summary{font-weight:500;letter-spacing:.22em}
+#menu .cta a{border-radius:0}
+.snsrow a{border-radius:0;font-weight:600;letter-spacing:.1em}
+footer .sitemap h3{font-weight:700}
+</style>
+</body>
+</html>
