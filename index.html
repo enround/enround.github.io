@@ -678,6 +678,8 @@ function applyCfg(c) {
   if (Array.isArray(c.posts) && c.posts.length) POSTS = c.posts;
   POSTS = POSTS.filter(p => (p.cat !== 'ブログ' || FEAT.blog) && (p.cat !== 'お知らせ' || FEAT.news));
   PAGES = Object.fromEntries(Object.entries(PAGES_ALL).filter(([k]) => k === 'company' || k === 'about' || (k === 'news' ? FEAT.news || FEAT.blog : FEAT[k] !== false)));
+  // ENROUND Desk に以前の文面が残っている間は、このファイルのタイトル・説明文を優先する
+  if (c.seo && c.seo.title === 'ENROUND｜MEO対策・業務アプリとAIの仕組みづくり') c.seo = null;
   if (c.seo) { if (c.seo.title) document.title = c.seo.title; const m = document.querySelector('meta[name=description]'); if (m && c.seo.description) m.content = c.seo.description; }
   const b = $('banner');
   if (c.banner && c.banner.text) { b.hidden = false; b.innerHTML = c.banner.link && /^(https:[/][/]|#)/.test(c.banner.link) ? `<a href="${esc(c.banner.link)}">${esc(c.banner.text)}</a>` : esc(c.banner.text); }
